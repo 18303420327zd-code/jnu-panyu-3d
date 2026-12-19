@@ -1,0 +1,18 @@
+{
+  "name": "jnu-panyu-3d",
+  "version": "0.5.2",
+  "private": true,
+  "scripts": {
+    "build": "node build.cjs",
+    "glb": "node model-export.cjs",
+    "test": "node sharetest.cjs && node dragtest.cjs"
+  },
+  "dependencies": {
+    "three": "0.174.0"
+  },
+  "description": "暨南大学番禺校区三维导览地图",
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "playwright-core": "1.66.1"
+  }
+}
