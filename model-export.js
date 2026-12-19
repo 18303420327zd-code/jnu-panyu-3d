@@ -1,4 +1,5 @@
 import * as T from 'three'
+import projectLicense from './LICENSE'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
@@ -7,6 +8,7 @@ import {unit} from './ground'
 window.collect=async()=>{
  const {build}=makeScene(),root=new T.Group()
  root.name='暨南大学番禺校区'
+ root.userData.license=projectLicense
  let groups=['校园建筑','规划体量','待核实'].map(n=>{let g=new T.Group();g.name=n;root.add(g);return g})
  let mat=[0xfffcf2,0xf2b273,0xe9eee9].map(color=>new T.MeshStandardMaterial({color}))
  for(let b of build){

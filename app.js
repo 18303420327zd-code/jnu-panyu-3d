@@ -3,6 +3,7 @@ import * as T from 'three'
 import {makeScene} from './scene'
 import {unit} from './ground'
 import license from './THREE-LICENSE'
+import projectLicense from './LICENSE'
 const $=id=>document.getElementById(id)
 const paths={
  search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6',
@@ -22,6 +23,7 @@ const paths={
 function icon(i,size=19){return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="'+paths[i]+'"/></svg>'}
 document.querySelectorAll('[data-i]').forEach(e=>e.insertAdjacentHTML('afterbegin',icon(e.dataset.i)))
 $('license').textContent=license
+$('project-license').textContent=projectLicense
 window.addEventListener("error",()=>{if(!$("load").hidden)$("load").textContent="无法加载三维场景。请用支持 WebGL 2 的 Chrome 或 Edge 打开，并开启硬件加速。"})
 const renderer=new T.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'})
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true
